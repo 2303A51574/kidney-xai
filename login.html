@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — Explainable AI for Kidney Transplant Prediction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="login-page">
+
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="login-wrapper">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">🫀</div>
+      <h1>KidneyXAI</h1>
+      <p>Explainable AI · Kidney Transplant Prediction</p>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="login-sub">Sign in to access the clinical dashboard</p>
+
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="success-msg" id="successMsg"></div>
+
+      <div class="form-group">
+        <label for="username">Username / Email</label>
+        <input type="text" id="username" placeholder="doctor@hospital.com" autocomplete="username"/>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+          <button class="toggle-pass" onclick="togglePass()" title="Show/hide password">👁</button>
+        </div>
+      </div>
+
+      <div class="login-row">
+        <label class="remember-me">
+          <input type="checkbox" id="rememberMe"/> Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button class="btn-primary" id="loginBtn" onclick="doLogin()">
+        <span id="btnText">Sign In</span>
+        <span id="btnSpinner" class="btn-spinner" style="display:none;"></span>
+      </button>
+
+      <div class="divider"><span>demo credentials</span></div>
+
+      <div class="demo-hint">
+        Username: <strong>doctor</strong> &nbsp;|&nbsp; Password: <strong>kidney123</strong>
+      </div>
+    </div>
+
+    <p class="login-footer">
+      © 2024 · Explainable AI for Kidney Transplant Prediction · IEEE ICACC · ASIET, Kalady
+    </p>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // If already logged in, skip to dashboard
+    if (localStorage.getItem('xai_logged_in') === 'true') {
+      window.location.replace('dashboard.html');
+    }
+
+    function togglePass() {
+      const p = document.getElementById('password');
+      p.type = p.type === 'password' ? 'text' : 'password';
+    }
+
+    // Enter key triggers login
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+  </script>
+</body>
+</html>
